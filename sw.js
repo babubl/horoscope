@@ -1,6 +1,6 @@
 /* Jothidam service worker — offline app shell, cached fonts, live network for place search and AI */
-const VERSION = 'subajathagam-4839d88a';
-const SHELL = ['/', '/ta/', '/ml/', '/te/', '/kn/', '/hi/', '/about.html', '/guide.html', '/privacy.html', '/terms.html', '/assets/site.css', '/assets/core.03de60f1f9.js', '/assets/theme.css', '/assets/sj.js', '/manifest.webmanifest',
+const VERSION = 'subajathagam-64cab93c';
+const SHELL = ['/', '/ta/', '/ml/', '/te/', '/kn/', '/hi/', '/about.html', '/guide.html', '/privacy.html', '/terms.html', '/assets/site.css', '/assets/core.acc2b4f0d7.js', '/assets/theme.css', '/assets/sj.js', '/manifest.webmanifest',
   '/icons/icon-192.png', '/icons/icon-512.png', '/icons/icon-maskable-512.png', '/icons/apple-touch-icon.png', '/icons/favicon-32.png', '/data/places.json'];
 const FONT_CACHE = 'jothidam-fonts';
 

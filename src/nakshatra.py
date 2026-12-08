@@ -213,8 +213,8 @@ ICONS = {
     'vastu': '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M12 13v4M10 15h4"/>',
     'more': '<circle cx="6" cy="6" r="1.6"/><circle cx="12" cy="6" r="1.6"/><circle cx="18" cy="6" r="1.6"/><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/><circle cx="6" cy="18" r="1.6"/><circle cx="12" cy="18" r="1.6"/><circle cx="18" cy="18" r="1.6"/>',
 }
-SHEET_T = {'ta': dict(more='மேலும்', title='எல்லாப் பகுதிகளும்', sub='நாட்காட்டியிலிருந்து வாஸ்து வரை, வரிசையாக', look='தோற்றம், இசை', extra='இன்னும் பார்க்க', lang='மொழி', fb='கருத்து சொல்ல', close='மூடு', step='படி'),
-           'te': dict(more='మరిన్ని', title='అన్ని విభాగాలు', sub='క్యాలెండర్ నుండి వివాహ పొంతన వరకు, క్రమంగా', look='రూపం, సంగీతం', extra='ఇంకా చూడండి', lang='భాష', fb='అభిప్రాయం చెప్పండి', close='మూసివేయి', step='దశ', tamil='తమిళంలో మాత్రమే')}
+SHEET_T = {'ta': dict(more='மேலும்', title='எல்லாப் பகுதிகளும்', sub='நாட்காட்டியிலிருந்து வாஸ்து வரை, வரிசையாக', look='தோற்றம்', extra='இன்னும் பார்க்க', lang='மொழி', fb='கருத்து சொல்ல', close='மூடு', step='படி'),
+           'te': dict(more='మరిన్ని', title='అన్ని విభాగాలు', sub='క్యాలెండర్ నుండి వివాహ పొంతన వరకు, క్రమంగా', look='రూపం', extra='ఇంకా చూడండి', lang='భాష', fb='అభిప్రాయం చెప్పండి', close='మూసివేయి', step='దశ', tamil='తమిళంలో మాత్రమే')}
 SHEET_X = {'ta': [('பண்டிகைகள்', '/ta/tamil-festivals/'), ('பௌர்ணமி · அமாவாசை', '/ta/pournami-amavasai/'), ('ஊர் வாரியான பஞ்சாங்கம்', '/ta/panchangam/'),
                   ('வாஸ்து நாள்', '/ta/vastu/vastu-naal.html'), ('உங்கள் வீட்டு வாஸ்து', '/ta/vastu/check.html'), ('27 நட்சத்திரங்கள்', '/ta/nakshatra/'), ('12 ராசிகள்', '/ta/rasi/'), ('குழந்தை பெயர்கள்', '/ta/baby-names.html')],
            'te': [('నగరాల వారీ పంచాంగం', '/te/panchangam/'), ('27 నక్షత్రాలు', '/te/nakshatra/'), ('12 రాశులు', '/te/rasi/'), ('శిశువు పేర్లు', '/te/baby-names.html')]}
@@ -257,6 +257,23 @@ def mobile_nav(l, cur='', app=False):
              f'<h3>{esc(M["lang"])}</h3><div class="mchips mlangs">{langs}</div>'
              f'<p class="mfb"><a href="{fb}">💬 {esc(M["fb"])}</a></p></div></div>')
     return f'<nav class="bnav mbar" aria-label="Menu">{bar}</nav>{sheet}'
+
+
+PAGE_FB = {'ta': ('இந்தப் பக்கம் பயனுள்ளதா?', 'ஆம்', 'இல்லை', 'நன்றி! 🙏', 'என்ன சரி செய்ய வேண்டும்? சொல்லுங்கள் →'), 'te': ('ఈ పేజీ ఉపయోగపడిందా?', 'అవును', 'లేదు', 'ధన్యవాదాలు! 🙏', 'ఏమి సరిచేయాలి? చెప్పండి →')}
+
+
+def page_fb(l):
+    """One-tap "was this page useful?" at the end of each page (assets/divine.js)."""
+    if l not in PAGE_FB:
+        return ''
+    q, y, n, th, tell = PAGE_FB[l]
+    return (f'<div class="pagefb" id="pagefb" hidden><div class="ask"><b>{esc(q)}</b><span><button type="button" data-vote="yes">👍 {esc(y)}</button>'
+            f'<button type="button" data-vote="no">👎 {esc(n)}</button></span></div><p class="yes" hidden>{esc(th)}</p><p class="no" hidden><a href="/{l}/#feedback">{esc(tell)}</a></p></div>')
+
+
+# the visitor's path: each page view says which section it was opened from (as the GoatCounter referrer), so no extra hits are counted
+FLOW_JS = ("window.goatcounter={referrer:function(r){try{var u=new URL(r);if(u.hostname!==location.hostname)return r;"
+           "var p=u.pathname.replace(/^\\/(ta|te|en|ml|kn|hi)(?=\\/)/,'').replace(/index\\.html$/,'').split('/')[1].replace(/\\.html$/,'');return 'from: '+(p||'home');}catch(e){return r;}}};")
 
 
 def menu_html(l, canon=''):
@@ -308,13 +325,13 @@ def shell(l, title, desc, canon, alts, body, crumbs, app_href):
 <header><div class="wrap bar">
   <a class="brand" href="{'/' if l == 'en' else '/' + l + '/'}"><img src="/icons/icon-192.png" alt="" width="34" height="34"><b>{BRAND[l]}</b></a>
   <a class="btn" href="{app_href}">{esc(D['ctaShort'])}</a>
-  <button type="button" class="snd" id="sndBtn" aria-pressed="false" hidden>🎵</button>
   <button type="button" class="lookbtn" data-look-open aria-label="{'தோற்றம்' if l == 'ta' else 'రూపం' if l == 'te' else 'Appearance'}" title="{'தோற்றம்' if l == 'ta' else 'రూపం' if l == 'te' else 'Appearance'}">🎨</button>
 </div>{menu_html(l, canon)}</header>
 <main class="wrap">
 <nav class="crumbs">{crumb_html}</nav>
 {body}
 {next_html(canon, l)}
+{page_fb(l)}
 </main>
 {mobile_nav(l, section_of(canon))}
 <footer><div class="wrap"><a href="{'/' if l == 'en' else '/' + l + '/'}">{BRAND[l]}</a> · <a href="/guide.html">Guide</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></div></footer>
@@ -322,7 +339,7 @@ def shell(l, title, desc, canon, alts, body, crumbs, app_href):
 <script src="/assets/divine.js" defer></script>
 <script>
 (function(){{var app=false;try{{app=sessionStorage.getItem('jothidam.app')==='1';}}catch(e){{}}
-if(!app&&/^https?:$/.test(location.protocol)&&location.hostname!=='localhost'){{var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://subajathagam.goatcounter.com/count');document.head.appendChild(s);}}}})();
+if(!app&&/^https?:$/.test(location.protocol)&&location.hostname!=='localhost'){{{FLOW_JS}var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://subajathagam.goatcounter.com/count');document.head.appendChild(s);}}}})();
 </script>
 </body>
 </html>

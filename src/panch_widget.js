@@ -3,6 +3,8 @@
   'use strict';
   function fmt(s, v) { for (const k in v) s = s.split('{' + k + '}').join(v[k]); return s; }
   function clock(ms, off) { const d = new Date(Math.round((ms + off * 60000) / 60000) * 60000); return String(d.getUTCHours()).padStart(2, '0') + ':' + String(d.getUTCMinutes()).padStart(2, '0'); }
+  const SOOLAM = [2, 0, 3, 3, 1, 2, 0]; // direction to avoid, by weekday (Sunday first); index into D.dirs4
+  function soolam(D, w) { const i = SOOLAM[w]; return `<div class="soolam"><i style="--a:${[90, 180, 270, 0][i]}deg" aria-hidden="true">➤</i><div><span>${D.soolam}</span><b>${D.dirs4[i]}</b>${D.soolamPari[i] ? `<small>${D.soolamPari[i]}</small>` : ''}</div></div>`; }
   function render(J, D, city, ymd, trad) {
     const [y, m, d] = ymd;
     const p = J.dailyPanchang({ y, m, d, lat: city.lat, lon: city.lon, zone: city.tz });
@@ -30,7 +32,8 @@
     </div>
     <div class="pgrid k4">
       ${seg(D.rahuKalam, p.rahu, 'avoid', D.avoid)}${seg(D.yamagandam, p.yama, 'avoid', D.avoid)}${seg(D.kuligai, p.gulika, 'avoid', D.avoid)}${seg(D.abhijit, p.abhijit, 'good', D.goodTime)}
-    </div>`;
+    </div>
+    ${soolam(D, p.weekday)}`;
   }
   function week(J, D, city, ymd) {
     const rows = [];

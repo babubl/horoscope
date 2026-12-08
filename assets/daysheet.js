@@ -18,6 +18,9 @@
   function clock(ms, off) { if (!ms) return '—'; var d = new Date(Math.round((ms + off * 60000) / 60000) * 60000); return String(d.getUTCHours()).padStart(2, '0') + ':' + String(d.getUTCMinutes()).padStart(2, '0'); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
+  var SOOLAM = [2, 0, 3, 3, 1, 2, 0]; // direction to avoid, by weekday (Sunday first); index into D.dirs4
+  function soolam(w) { var i = SOOLAM[w]; return '<div class="soolam"><i style="--a:' + [90, 180, 270, 0][i] + 'deg" aria-hidden="true">➤</i><div><span>' + D.soolam + '</span><b>' + D.dirs4[i] + '</b>' + (D.soolamPari[i] ? '<small>' + D.soolamPari[i] + '</small>' : '') + '</div></div>'; }
+
   function render() {
     var a = parse(sel), p;
     try { p = J.dailyPanchang({ y: a[0], m: a[1], d: a[2], lat: +place.lat, lon: +place.lon, zone: place.tz }); } catch (e) { box.innerHTML = ''; return; }
@@ -44,7 +47,7 @@
       '<div class="dc sky"><div><span>☀ ' + D.sunRS + '</span><b>' + clock(p.sunrise, off) + ' · ' + clock(p.sunset, off) + '</b></div>' +
       '<div><span>☾ ' + D.moonRS + '</span><b>' + clock(p.moonrise, off) + ' · ' + clock(p.moonset, off) + '</b>' + (!p.moonrise || !p.moonset ? '<small>— ' + D.noMoonEv + '</small>' : '') + '</div></div>' +
       seg(D.rahuKalam, p.rahu, 'avoid', D.avoid) + seg(D.yamagandam, p.yama, 'avoid', D.avoid) + seg(D.kuligai, p.gulika, 'avoid', D.avoid) + seg(D.abhijit, p.abhijit, 'good', D.goodTime) +
-      '</div><a class="dwx" href="https://www.google.com/search?q=' + encodeURIComponent('weather ' + (place.name || '')) + '" target="_blank" rel="noopener">🌦 ' + esc(D.weatherL.replace('{p}', placeName)) + '</a></div>';
+      soolam(p.weekday) + '</div><a class="dwx" href="https://www.google.com/search?q=' + encodeURIComponent('weather ' + (place.name || '')) + '" target="_blank" rel="noopener">🌦 ' + esc(D.weatherL.replace('{p}', placeName)) + '</a></div>';
     mark();
   }
 
@@ -57,7 +60,7 @@
     var h = '<h2>' + C.gmonths[+ym.slice(5) - 1] + ' ' + ym.slice(0, 4) + '</h2><div class="cg-h">' + D.days.map(function (x) { return '<span>' + x.slice(0, 2) + '</span>'; }).join('') + '</div><div class="cg">' + new Array(md[0].w + 1).join('<i></i>');
     md.forEach(function (d) {
       var cls = [d.ti === 14 ? 'po' : '', d.ti === 29 ? 'am' : '', d.f ? 'fe' : '', d.w === 0 ? 'su' : '', d.d === today ? 'today' : ''].join(' ');
-      h += '<a href="' + C.monthUrl + ym + '.html" class="' + cls + '" data-d="' + d.d + '"><b>' + (+d.d.slice(8)) + '</b><small>' + D.months[d.tm] + ' ' + d.td + '</small><em>' + (d.m || '') + (d.f ? '✨' : '') + '</em></a>';
+      h += '<a href="' + C.monthUrl + ym + '.html" class="' + cls + '" data-d="' + d.d + '"><b>' + (+d.d.slice(8)) + '</b><small>' + (d.td === 1 || d === md[0] ? '<span>' + D.months[d.tm] + '</span> ' : '') + d.td + '</small><em>' + (d.m || '') + (d.f ? '✨' : '') + '</em></a>';
     });
     grid.innerHTML = h + '</div><p class="mnav"><a href="' + C.monthUrl + ym + '.html">' + esc(D.fullMonth) + ' →</a></p>';
     grid.dataset.ym = ym;

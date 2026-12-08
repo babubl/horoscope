@@ -128,7 +128,7 @@ def fmt_ms(ms):
 
 
 SHEET_KEYS = ['tithis', 'pournami', 'amavasai', 'naks', 'yogas', 'karanas', 'days', 'months', 'years60', 'pakShort', 'nextDay', 'till', 'then', 'varusham',
-              'sunrise', 'tithi', 'star', 'yoga', 'karana', 'rahuKalam', 'yamagandam', 'kuligai', 'abhijit', 'avoid', 'goodTime', 'sunRS', 'moonRS', 'noMoonEv', 'weatherL']
+              'sunrise', 'tithi', 'star', 'yoga', 'karana', 'rahuKalam', 'yamagandam', 'kuligai', 'abhijit', 'avoid', 'goodTime', 'sunRS', 'moonRS', 'noMoonEv', 'weatherL', 'soolam', 'dirs4', 'soolamPari']
 
 
 def sheet_js(l, Lx, D, by_date, month=None, days=None):
@@ -168,7 +168,9 @@ def generate(I, ads):
                 fest = [e for e in ev if e['id'] not in MONTHLY]
                 cls = ' '.join(x for x in ['po' if d['ti'] == 14 else '', 'am' if d['ti'] == 29 else '', 'fe' if fest else '', 'su' if d['w'] == 0 else ''] if x)
                 tdate = f'{Lx["months"][d["tm"]][:3] if l == "en" else Lx["months"][d["tm"]]} {d["td"]}'
-                cells += f'<a href="#d{d["d"][8:]}" class="{cls}" data-d="{d["d"]}"><b>{int(d["d"][8:])}</b><small>{esc(tdate)}</small><em>{marks}{"✨" if fest else ""}</em></a>'
+                if l != 'en':  # the month name only where it starts; the number on the other days, so the week fits a phone
+                    tdate = (f'<span>{esc(Lx["months"][d["tm"]])}</span> ' if d['td'] == 1 or d is md[0] else '') + str(d['td'])
+                cells += f'<a href="#d{d["d"][8:]}" class="{cls}" data-d="{d["d"]}"><b>{int(d["d"][8:])}</b><small>{tdate}</small><em>{marks}{"✨" if fest else ""}</em></a>'
                 special = ', '.join(esc(EVENT_NAMES[e['id']][l]) for e in ev)
                 rows += f'<tr id="d{d["d"][8:]}" class="{cls}" data-d="{d["d"]}"><td><b>{int(d["d"][8:])}</b></td><td>{esc(Lx["days"][d["w"]])}</td><td>{esc(Lx["months"][d["tm"]])} {d["td"]}</td><td>{esc(tithi_name(Lx, d["ti"]))}</td><td>{esc(Lx["naks"][d["nk"]])}</td><td>{special}</td></tr>'
             cells += '</div>'

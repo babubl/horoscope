@@ -324,7 +324,7 @@ process.stdout.write(JSON.stringify(F.compute({{lat:{lat},lon:{lon},tz:'Asia/Kol
         tr = TRAD[l]
         keys = ['tithis', 'pournami', 'amavasai', 'naks', 'yogas', 'karanas', 'days', 'months', 'malMonths', 'lunarMonths', 'years60', 'pakShort', 'nextDay', 'till', 'then',
                 'kollamFmt', 'samvFmt', 'shakaFmt', 'vikramFmt', 'adhika', 'varusham', 'cal_ta', 'cal_ml', 'cal_te', 'cal_kn', 'cal_hi', 'sunrise', 'sunset', 'tithi', 'star', 'yoga',
-                'karana', 'rahuKalam', 'yamagandam', 'kuligai', 'abhijit', 'avoid', 'goodTime', 'weekday', 'sunRS', 'moonRS', 'noMoonEv']
+                'karana', 'rahuKalam', 'yamagandam', 'kuligai', 'abhijit', 'avoid', 'goodTime', 'weekday', 'sunRS', 'moonRS', 'noMoonEv', 'soolam', 'dirs4', 'soolamPari']
         DD = {k: Lx[k] for k in keys}
         for c in cities:
             p = places[c]
@@ -353,7 +353,20 @@ document.getElementById('pdate').textContent=String(t[2]).padStart(2,'0')+'-'+St
             urls.append(page(l, D['pTitle'].format(city=cn), D['pLead'].format(city=cn), f'{base(l)}panchangam/{slugc(c)}.html', alts_for(f'panchangam/{slugc(c)}.html'), body,
                              [(NK.S[l]['home'], base(l)), (D['menu'][1], f'{base(l)}panchangam/'), (cn, None)], ads))
         lst = ''.join(f'<a href="{base(l)}panchangam/{slugc(x)}.html">{esc(native_name(places[x], l))}</a>' for x in cities)
-        body = f'''<h1>{esc(D['pIdxH1'])}</h1><p class="lead">{esc(D['pIdxLead'])}</p><p class="chips big">{lst}</p><p><a class="btn big" href="{base(l)}#panch">{esc(D['pApp'])}</a></p><!--AD-->'''
+        # the page opens on today's panchangam for the visitor's own town (the one picked in the app), not on a list of towns
+        hc, hlat, hlon = HOME[l]
+        hj = json.dumps(dict(name=hc, label=native_name(places[hc], l), lat=hlat, lon=hlon, tz='Asia/Kolkata'), ensure_ascii=False)
+        pre = node_json(f"""global.Astronomy=require('./src/vendor/astronomy.browser.min.js');const J=require('./src/engine.js');const W=require('./src/panch_widget.js');
+const c={hj};const t=W.todayYMD(c.tz);process.stdout.write(JSON.stringify({{a:W.render(J,{json.dumps(DD, ensure_ascii=False)},c,t,{json.dumps(tr)}),t}}));""")
+        natk = {'ml': 0, 'te': 1, 'kn': 2, 'hi': 3}.get(l, -1)
+        today_card = f'''<p class="today-date"><span id="pdate">{pre['t'][2]:02d}-{pre['t'][1]:02d}-{pre['t'][0]}</span> · 📍 <span id="pcity">{esc(native_name(places[hc], l))}</span></p>
+<div id="pcard">{pre['a']}</div>
+<script src="/assets/panch.js" defer></script>
+<script>window.addEventListener('DOMContentLoaded',function(){{try{{var D={json.dumps(DD, ensure_ascii=False)},c={hj};
+try{{var v=JSON.parse(localStorage.getItem('sj.panchPlace')||'null');if(v&&isFinite(v.lat)&&v.tz)c={{lat:+v.lat,lon:+v.lon,tz:v.tz,label:({json.dumps(l)}==='ta'&&v.ta)||(v.nat&&v.nat[{natk}])||v.name}};}}catch(e){{}}
+var t=SJPanch.todayYMD(c.tz);document.getElementById('pcard').innerHTML=SJPanch.render(Jothidam,D,c,t,{json.dumps(tr)});
+document.getElementById('pcity').textContent=c.label;document.getElementById('pdate').textContent=String(t[2]).padStart(2,'0')+'-'+String(t[1]).padStart(2,'0')+'-'+t[0];}}catch(e){{}}}});</script>'''
+        body = f'''<h1>{esc(D['pIdxH1'])}</h1><p class="lead">{esc(D['pIdxLead'])}</p>{today_card}<h2>{esc(D['pOther'])}</h2><p class="chips big">{lst}</p><p><a class="btn big" href="{base(l)}#panch">{esc(D['pApp'])}</a></p><!--AD-->'''
         urls.append(page(l, D['pIdxTitle'], D['pIdxLead'], f'{base(l)}panchangam/', alts_for('panchangam/'), body, [(NK.S[l]['home'], base(l)), (D['menu'][1], None)], ads))
 
     # ------------------------------------------------------------ baby names (namakshara)

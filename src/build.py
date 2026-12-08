@@ -154,6 +154,7 @@ for l in LANGS:
     p = p.replace('%%HOME_DATA%%', home_data(l).replace('</', '<\\/'))
     # the app opens in the language the visitor chose (kept until they change it); with no choice yet, the root opens Tamil
     p = p.replace('</head>', '<script>(function(){try{if(/bot|crawl|spider|slurp|lighthouse|headless/i.test(navigator.userAgent))return;var s=localStorage.getItem("sj.langPick"),h="' + l + '";var w=s||(h==="en"?"ta":null);if(w&&w!==h&&/^(en|ta|ml|te|kn|hi)$/.test(w))location.replace((w==="en"?"/":"/"+w+"/")+location.search+location.hash);}catch(e){}})();</script>\n</head>', 1)
+    p = p.replace('/*FLOW*/', _NK.FLOW_JS, 1)
     p = p.replace('<!--SEO-->', seo_section(l), 1)
     if l in NK_STORIES:
         # the phone menu: first four steps in the bar, every section in the "more" sheet
@@ -245,6 +246,6 @@ subprocess.run([sys.executable, 'src/pages.py'], check=True)
 sw = open('sw.js').read()
 sw = re.sub(r"'/assets/core\.[0-9a-f]+\.js', ", '', sw)
 sw = sw.replace("'/assets/site.css', ", f"'/assets/site.css', '{CORE}', ", 1)
-sw = re.sub(r"const VERSION = '[^']*';", f"const VERSION = 'subajathagam-{hashlib.sha256((core + ''.join(open(f).read() for f in ('assets/site.css', 'assets/kb.css', 'assets/theme.css', 'assets/sj.js', 'assets/divine.js'))).encode()).hexdigest()[:8]}';", sw, count=1)
+sw = re.sub(r"const VERSION = '[^']*';", f"const VERSION = 'subajathagam-{hashlib.sha256((core + ''.join(open(f).read() for f in ('assets/site.css', 'assets/kb.css', 'assets/theme.css', 'assets/sj.js', 'assets/divine.js', 'assets/daysheet.js', 'assets/panch.js'))).encode()).hexdigest()[:8]}';", sw, count=1)
 open('sw.js', 'w').write(sw)
 print('core', CORE, len(core))

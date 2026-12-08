@@ -98,9 +98,6 @@ html[data-theme="dark"] .toast{background:#000}
 .look .pals button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px 8px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:600 12.5px/1.2 inherit;font-family:inherit;cursor:pointer}
 .look .pals button i{display:block;width:44px;height:26px;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
 .look .pals button[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
-.look .tracks{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
-.look .tracks button{padding:9px 8px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:600 13px/1.25 inherit;font-family:inherit;cursor:pointer;text-align:left}
-.look .tracks button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--hd)}
 .look .lk{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--muted);margin:0}
 .lookpop{position:fixed;right:12px;top:64px;z-index:90;width:min(340px,calc(100vw - 24px));max-height:calc(100vh - 90px);overflow:auto;padding:16px;border-radius:18px;background:var(--paper);color:var(--ink);border:1px solid var(--line);box-shadow:0 20px 50px -12px rgba(0,0,0,.45)}
 .lookpop[hidden]{display:none}
@@ -140,3 +137,19 @@ html[data-theme="dark"] .toast{background:#000}
   .mbar a,.mbar button{color:var(--muted)!important}
 }
 .step{color:color-mix(in srgb,var(--accent-2) 70%,var(--ink))!important}
+
+/* ---------- soolam: the direction to avoid today, with a compass arrow (north is up) ---------- */
+.soolam{display:flex;align-items:center;gap:14px;margin-top:10px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);border-left:4px solid var(--bad,#b4322a);background:color-mix(in srgb,var(--bg) 60%,var(--paper))}
+.daysheet .soolam{grid-column:1/-1;margin-top:0}
+.soolam i{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:20px;line-height:1;color:#ffe3a3;background:linear-gradient(135deg,var(--maroon),var(--maroon-2));transform:rotate(calc(var(--a) - 90deg))}
+.soolam span{display:block;font-size:12.5px;font-weight:700;color:var(--muted)}
+.soolam b{display:block;font-size:18px;color:var(--ink)}
+.soolam small{display:block;font-size:13px;color:var(--muted)}
+@media (max-width:480px){header .bar .brand{min-width:0;flex:0 1 auto}}
+@media (min-width:701px){header nav.tabs{flex-wrap:wrap;overflow:visible}}
+@media (min-width:1080px){header nav.tabs{justify-content:space-between;gap:0}header nav.tabs button,header nav.tabs a{font-size:13.5px!important;padding:11px 7px!important;margin:0!important}
+  .sitenav .wrap{max-width:1080px;justify-content:center}}
+.daysheet .dc{min-width:0}.daysheet .dc b,.pc b{overflow-wrap:anywhere}
+.pbar .daynav .btn{display:inline-flex;align-items:center;justify-content:center}
+.mtile{grid-template-columns:36px minmax(0,1fr)!important;column-gap:8px!important;padding:11px 9px!important}
+.mtile i{width:36px!important;height:36px!important}.mtile b{font-size:14.5px!important;overflow-wrap:anywhere}
