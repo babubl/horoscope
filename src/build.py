@@ -211,6 +211,10 @@ import vastu  # noqa: E402
 _v = vastu.generate(I, ads_head, CAL_DAYS)
 print('vastu pages', len(_v))
 kb_urls += _v
+import sky  # noqa: E402
+_s = sky.generate(I, ads_head)
+print('sky finder pages', len(_s))
+kb_urls += _s
 
 # ---- only the jathagam and porutham tools are in every language; every other page is Tamil only.
 # The old English / Malayalam / Telugu / Kannada / Hindi pages become permanent redirects to their Tamil page.

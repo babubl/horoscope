@@ -397,6 +397,7 @@ def generate(I, ads_head=''):
             avoid = sorted({o for o in range(27) for k in [(s, o), (o, s)] if not by[k][2] or not by[k][3] or by[k][4]})
             body = f'''<h1>{esc(fmt('h1', v))}</h1>
 <p class="lead">{esc(fmt('intro', v))}</p>
+{f'<p><a class="btn" href="/ta/nakshatra/sky.html?n={s}">🔭 {esc(v["s"])} நட்சத்திரம் இப்போது வானில் எங்கே? போனில் பாருங்கள்</a></p>' if l == 'ta' else ''}
 <div class="tw"><table class="facts">{''.join(f'<tr><th>{esc(a)}</th><td>{esc(b)}</td></tr>' for a, b in facts_rows)}</table></div>
 <h2>{esc(fmt('brideH', v))}</h2>
 {table(best(True), D['colGroom'])}
@@ -419,6 +420,7 @@ def generate(I, ads_head=''):
         rows = ''.join(f'<tr><td>{s + 1}</td><td><a href="{base}nakshatra/{slug(names_en[s])}.html">{esc(L["naks"][s])}</a></td><td>{esc(L["pl"][facts[s]["lord"]])}</td><td>{esc(span(facts[s]))}</td><td>{esc(L["gana"][facts[s]["gana"]])}</td><td>{esc(L["nadiN"][facts[s]["nadi"]])}</td></tr>' for s in range(27))
         body = f'''<h1>{esc(D['indexH1'])}</h1>
 <p class="lead">{esc(D['indexLead'])}</p>
+{'<p><a class="btn big" href="/ta/nakshatra/sky.html">🔭 வானில் நட்சத்திரம் பாருங்கள் — போனை வானை நோக்கிக் காட்டுங்கள்</a></p>' if l == 'ta' else ''}
 <div class="tw"><table><tr><th>#</th><th>{esc(L['star'])}</th><th>{esc(D['lordL'])}</th><th>{esc(D['rasiL'])}</th><th>{esc(D['ganaL'])}</th><th>{esc(D['nadiL'])}</th></tr>{rows}</table></div>
 <p><a class="btn big" href="{app_href}">{esc(D['cta'])}</a></p>
 <!--AD-->'''
