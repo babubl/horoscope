@@ -215,7 +215,7 @@ ICONS = {
 }
 SHEET_T = {'ta': dict(more='மேலும்', title='எல்லாப் பகுதிகளும்', sub='நாட்காட்டியிலிருந்து வாஸ்து வரை, வரிசையாக', look='தோற்றம்', extra='இன்னும் பார்க்க', lang='மொழி', fb='கருத்து சொல்ல', close='மூடு', step='படி'),
            'te': dict(more='మరిన్ని', title='అన్ని విభాగాలు', sub='క్యాలెండర్ నుండి వివాహ పొంతన వరకు, క్రమంగా', look='రూపం', extra='ఇంకా చూడండి', lang='భాష', fb='అభిప్రాయం చెప్పండి', close='మూసివేయి', step='దశ', tamil='తమిళంలో మాత్రమే')}
-SHEET_X = {'ta': [('பண்டிகைகள்', '/ta/tamil-festivals/'), ('பௌர்ணமி · அமாவாசை', '/ta/pournami-amavasai/'), ('ஊர் வாரியான பஞ்சாங்கம்', '/ta/panchangam/'),
+SHEET_X = {'ta': [('🔭 வானில் நட்சத்திரம் பாருங்கள்', '/ta/nakshatra/sky.html'), ('பண்டிகைகள்', '/ta/tamil-festivals/'), ('பௌர்ணமி · அமாவாசை', '/ta/pournami-amavasai/'), ('ஊர் வாரியான பஞ்சாங்கம்', '/ta/panchangam/'),
                   ('வாஸ்து நாள்', '/ta/vastu/vastu-naal.html'), ('உங்கள் வீட்டு வாஸ்து', '/ta/vastu/check.html'), ('27 நட்சத்திரங்கள்', '/ta/nakshatra/'), ('12 ராசிகள்', '/ta/rasi/'), ('குழந்தை பெயர்கள்', '/ta/baby-names.html')],
            'te': [('నగరాల వారీ పంచాంగం', '/te/panchangam/'), ('27 నక్షత్రాలు', '/te/nakshatra/'), ('12 రాశులు', '/te/rasi/'), ('శిశువు పేర్లు', '/te/baby-names.html')]}
 LANG_LINKS = [('ta', 'தமிழ்', '/ta/'), ('te', 'తెలుగు', '/te/'), ('en', 'English', '/'), ('ml', 'മലയാളം', '/ml/'), ('kn', 'ಕನ್ನಡ', '/kn/'), ('hi', 'हिन्दी', '/hi/')]
